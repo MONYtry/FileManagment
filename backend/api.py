@@ -3,6 +3,7 @@ from fastapi.responses import FileResponse
 from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
+from os import walk
 
 # Erstellung der APP
 app = FastAPI()
@@ -26,6 +27,9 @@ def home():
 @app.get("/download/{filename}")
 def download(filename: str):
     # Erstellt Path
+    if FILE_DIR is None:
+        print("Falscher Path")
+        
     FILE = FILE_DIR / filename
 
     # Falls die Datei keine Datei ist, abbruch
@@ -53,3 +57,24 @@ def upload(file: UploadFile = File(...)):
        # Setzt datei
        shutil.copyfileobj(file.file, destination)
     return {"filename": file.filename}
+from flask import jsonify
+import os
+@app.get("/getFiles")
+async def getFiles():
+    files = []
+    for filename in os.listdir(FILE_DIR):
+        filepath = os.path.join(FILE_DIR, filename)
+        if os.path.isfile(filepath):
+            stats = os.stat(filepath)
+
+            files.append({
+                "name": filename,
+                "size": stats.st_size,
+                "created": stats.st_ctime,
+                "modified": stats.st_mtime,
+                "path": filepath
+            })
+    
+    return {
+        "files": files
+    }

@@ -1,10 +1,17 @@
+<head>
+    <link rel="stylesheet" type="text/css" href="index.css">
+</head>
 <body>
+    <h1>Home-Cloud</h1>
     <script src="index.js" defer></script>
     <input id="InputField" type="text">
-    <button onclick="getAllFiles()">GetFile</button>
+    <button onclick="getAllFiles()">Download File</button>
 
     <form id="dateiForm">
     <input type="file" id="upload" name="avatar" required />
         <button type="submit" id="submit">Absenden</button>
     </form>
+
+    <button onclick="displayAllFiles()">Lade alle Datein</button>
+    <div id="list-files"></div>
 </body>
