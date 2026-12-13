@@ -9,7 +9,8 @@ import os
 # Erstellung der APP
 app = FastAPI()
 
-FILE_DIR = Path("./files")
+FILE_DIR = Path(__file__).resolve().parent.parent / "files"
+FILE_DIR.mkdir(parents=True, exist_ok=True)
 
 app.add_middleware(CORSMiddleware,
                    allow_origins=["http://127.0.0.1:5500"],
@@ -45,7 +46,7 @@ def upload(file: UploadFile = File(...)):
         print("Kritischer Fehler, der Datein-Odner konnte nicht gefunden werden!")
         print("Fehler wird bereinigt!")
         # Erstellung des Ordners
-        Path("./files").mkdir(parents=True, exist_ok=True)
+        Path(FILE_DIR).mkdir(parents=True, exist_ok=True)
 
     # Speicher-Ort definieren
     FILE = FILE_DIR / file.filename
