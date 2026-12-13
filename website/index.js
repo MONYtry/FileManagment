@@ -1,14 +1,10 @@
-import { api, download, upload, getAllFiles, errorParagraph} from "./config.js";
+import { api, getAllFiles, errorParagraph} from "./config.js";
 import { deleteFile } from "./delete.js";
 import { downloadFile } from "./download.js";
-import {uploadFile} from "./upload.js";
+export var dataIsOk;
 
 document.getElementById("loadFiles").addEventListener("click", displayAllFiles);
 displayAllFiles();
-
-const button = document.getElementById("submit");
-button.addEventListener("click", uploadFile);
-
 
 async function displayAllFiles()
 {
@@ -37,26 +33,11 @@ async function displayAllFiles()
             // Hilfs-Variablen
             const currentFileName = result["files"][i]["name"];
             const fileType = currentFileName.split(".").pop().toLowerCase();
-            
+
             var card = document.createElement("div");
             card.className = "card";
 
-            let settingsMenu = document.createElement("div");
-            settingsMenu.style.display = "none"; // Versteck das Menü
-            settingsMenu.className = "settingsMenu";
-
-            var deleteButton = document.createElement("button");
-            deleteButton.textContent ="Löschen";
-
-            var downloadButton = document.createElement("button");
-            downloadButton.textContent = "Herunterladen";
-            downloadButton.onclick = () => downloadFile(currentFileName);
-            settingsMenu.appendChild(downloadButton);
-            
-            // Nutzung der Arrow Function
-            // Es wird genutzt um Code nicht direkt auszuführen
-            deleteButton.onclick = () => deleteFile(currentFileName);
-            settingsMenu.appendChild(deleteButton);
+            const settingsMenu = createSettingsMenu(currentFileName);
             
             var lastModifiedDate = document.createElement("p");
             let date = new Date(result["files"][i]["modified"] * 1000)
@@ -74,10 +55,12 @@ async function displayAllFiles()
             else
                 icon.src = "textFile.png";
 
-            var size = document.createElement("p");
+            var sizeText = document.createElement("p");
             var fileSize = result["files"][i]["size"] / 1000;
-            fileSize = fileSize.toFixed(2);
-            size.textContent = fileSize + "kb";
+
+            // Verantwortlich für das Anzeigen und berechnen für die Größe der Datei
+            const fileResponse = calculateFileType(fileSize);
+            sizeText.textContent = fileResponse.size + fileResponse.unit;
             
             var button = document.createElement("button")
             button.textContent = "⚙️";
@@ -87,22 +70,82 @@ async function displayAllFiles()
 
             card.appendChild(icon);
             card.appendChild(name);
-            card.appendChild(size);
+            card.appendChild(sizeText);
             card.appendChild(lastModifiedDate);
             card.appendChild(button);
             card.appendChild(settingsMenu);
             
             list.appendChild(card);
-            
+            dataIsOk = true;
         }
     
         console.log(result);
     }
     catch (error)
     {
-        console.error("Fetch-Error:",error)
+        console.error("Fetch-Error:",error);
+        dataIsOk = false;
         errorParagraph.innerHTML = `Datein konnten nicht geladen werden! <br> Bitte versuche es später erneut!`;
     }
+}
 
-   
+function calculateFileType(size)
+{
+    let unit = "byte";
+    if (size <= 1000)
+        unit = "kb";
+    else if (size >= 1000) {
+        unit = "mb";
+        size = size / 1000;
+    }
+    else if (size >= 100000) {
+        unit = "gb";
+        size = size / 1000;
+    }
+    else {
+        unit = "tb";
+        size = size / 1000
+    }
+
+    return {
+        size: size.toFixed(2),
+        unit: unit
+    };
+}
+
+function createSettingsMenu(fileName)
+{
+    let settingsMenu = document.createElement("div");
+    settingsMenu.style.display = "none"; // Versteck das Menü
+    settingsMenu.className = "settingsMenu";
+
+    var deleteButton = document.createElement("button");
+    deleteButton.textContent = "Löschen";
+    // Nutzung der Arrow Function
+    // Es wird genutzt um Code nicht direkt auszuführen
+    deleteButton.onclick = () => deleteFile(fileName);
+
+    var downloadButton = document.createElement("button");
+    downloadButton.textContent = "Herunterladen";
+    downloadButton.onclick = () => downloadFile(fileName);
+
+    var title = document.createElement("h2");
+    title.textContent = "Aktions-Menü";
+
+    var description = document.createElement("p");
+    description.textContent =  "Aktuelle Datei: " + fileName; 
+
+    var closeButton = document.createElement("button");
+    closeButton.textContent = "❌";
+    closeButton.addEventListener("click", () => {
+        settingsMenu.style.display = settingsMenu.style.display ==  "none" ? "block" : "none";
+    })
+    
+    settingsMenu.appendChild(title);
+    settingsMenu.appendChild(description);
+    settingsMenu.appendChild(closeButton);
+    settingsMenu.appendChild(deleteButton);
+    settingsMenu.appendChild(downloadButton);
+
+    return settingsMenu;
 }
