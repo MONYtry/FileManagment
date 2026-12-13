@@ -1,52 +1,20 @@
-api = "http://127.0.0.1:8000";
-download = "/download/";
-upload = "/upload/";
-getAllFiles = "/getFiles"
+import { api, download, upload, getAllFiles, errorParagraph} from "./config.js";
+import { deleteFile } from "./delete.js";
+import { downloadFile } from "./download.js";
+import {uploadFile} from "./upload.js";
 
-async function downloadFile()
-{
-    try {
-        const input = document.getElementById("InputField");
-
-        if (!input.value.trim())
-            return;
-        window.location.href = api + download + encodeURIComponent(input.value.trim());
-    }
-    catch (error)
-    {
-        console.error("Fehler: Datei konnte nicht gefunden werden!");
-    }
-}
+document.getElementById("loadFiles").addEventListener("click", displayAllFiles);
+displayAllFiles();
 
 const button = document.getElementById("submit");
-button.addEventListener("click", sendFile);
+button.addEventListener("click", uploadFile);
 
-function sendFile(event) {
-    // Verhindert seiten Reload
-    event.preventDefault();
- 
-    const form = document.getElementById("dateiForm");
-    var file = document.getElementById("upload").files[0];
-    if (file == null)
-    {
-        console.log("Hey du hast keine Datei angeben!");
-        return;
-    }
-
-    var formData = new FormData(form)
-    formData.append("file", file);
-
-    fetch(api + upload,{
-        method: "POST",
-        body: formData
-    });
-}
 
 async function displayAllFiles()
 {
     try 
     {
-        const response = await fetch(api + "/getFiles");
+        const response = await fetch(api + getAllFiles);
         if (!response.ok)
         {
             console.log("Fehler beim Fetchen!");
@@ -55,39 +23,56 @@ async function displayAllFiles()
         
         const result = await response.json();
         const list = document.getElementById("list-files");
-        // Geht durch alle Datein, erstellt Element
-        for (var i = 0; i < result["files"].length; i++)
+        
+        const resultLength = result["files"].length;
+        if (resultLength == 0)
         {
+            errorParagraph.textContent = "Ziemlich leer hier...";
+            return;
+        }
+
+        // Geht durch alle Datein, erstellt Element
+        for (var i = 0; i < resultLength; i++)
+        {
+            // Hilfs-Variablen
+            const currentFileName = result["files"][i]["name"];
+            const fileType = currentFileName.split(".").pop().toLowerCase();
+            
             var card = document.createElement("div");
             card.className = "card";
 
             let settingsMenu = document.createElement("div");
-            settingsMenu.style.background = "green";
-            // Versteck das Menü
-            settingsMenu.style.display = "none";
+            settingsMenu.style.display = "none"; // Versteck das Menü
+            settingsMenu.className = "settingsMenu";
 
-            var test = document.createElement("p");
-            test.textContent ="Wenn du das siehst funktioniert das Settings-Panel jedoch ist es noch nicht fertig!";
-            settingsMenu.appendChild(test);
+            var deleteButton = document.createElement("button");
+            deleteButton.textContent ="Löschen";
+
+            var downloadButton = document.createElement("button");
+            downloadButton.textContent = "Herunterladen";
+            downloadButton.onclick = () => downloadFile(currentFileName);
+            settingsMenu.appendChild(downloadButton);
+            
+            // Nutzung der Arrow Function
+            // Es wird genutzt um Code nicht direkt auszuführen
+            deleteButton.onclick = () => deleteFile(currentFileName);
+            settingsMenu.appendChild(deleteButton);
             
             var lastModifiedDate = document.createElement("p");
             let date = new Date(result["files"][i]["modified"] * 1000)
             lastModifiedDate.textContent = date.toLocaleString("de-DE");
 
             var name = document.createElement("p");
-            name.textContent = result["files"][i]["name"];
+            name.textContent = currentFileName;
             
             var icon = document.createElement("img");
             icon.className = "file-icon";
 
             // Holt sich den FileTyp anhand des Wortes nach dem Punk
-            var fileType = result["files"][i]["name"].split(".").pop().toLowerCase();
             if (fileType === "png")
                 icon.src = "images.jpg";
             else
                 icon.src = "textFile.png";
-
-            
 
             var size = document.createElement("p");
             var fileSize = result["files"][i]["size"] / 1000;
@@ -116,10 +101,8 @@ async function displayAllFiles()
     catch (error)
     {
         console.error("Fetch-Error:",error)
+        errorParagraph.innerHTML = `Datein konnten nicht geladen werden! <br> Bitte versuche es später erneut!`;
     }
 
-    function openMenu()
-    {
-        console.log("test");
-    }
+   
 }

@@ -3,7 +3,11 @@
 </head>
 <body>
     <h1>Home-Cloud</h1>
-    <script src="index.js" defer></script>
+    <script src="config.js" defer type="module"></script>
+    <script src="index.js" defer type="module"></script>
+    <script src="download.js" defer type="module"></script>
+    <script src="delete.js" defer type="module"></script>
+
     <input id="InputField" type="text">
     <button onclick="downloadFile()">Download File</button>
 
@@ -11,8 +15,9 @@
     <input type="file" id="upload" name="avatar" required />
         <button type="submit" id="submit">Absenden</button>
     </form>
+    <p id="errorMessage"></p>
+    <button id="loadFiles">Lade alle Datein</button>
 
-    <button onclick="displayAllFiles()">Lade alle Datein</button>
     <div id="list-files">
         <div class="Info-card">
             <span></span>

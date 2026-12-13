@@ -78,3 +78,17 @@ async def getFiles():
             })
     
     return {"files": files}
+
+@app.delete("/delete/{file}")
+async def deleteFile(file: str):
+    # Erstellt Path (simpler String)
+    FILE = FILE_DIR / file
+    # Falls die Datei nicht gefunden werden konnte, abbruch
+    if os.path.isfile(FILE) is None:
+        raise HTTPException(status_code=404,detail="Datei konnte nicht gefunden werden!")
+    
+    print(f"Datei {FILE} wird gelöscht")
+    os.remove(FILE)
+    return {"status": "200"}
+    
+    
