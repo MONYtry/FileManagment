@@ -82,6 +82,8 @@ async def getFiles():
 
 @app.delete("/delete/{file}")
 async def deleteFile(file: str):
+    if file is None:
+        return
     # Erstellt Path (simpler String)
     FILE = FILE_DIR / file
     # Falls die Datei nicht gefunden werden konnte, abbruch
