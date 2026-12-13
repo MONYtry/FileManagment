@@ -5,7 +5,7 @@
     <h1>Home-Cloud</h1>
     <script src="index.js" defer></script>
     <input id="InputField" type="text">
-    <button onclick="getAllFiles()">Download File</button>
+    <button onclick="downloadFile()">Download File</button>
 
     <form id="dateiForm">
     <input type="file" id="upload" name="avatar" required />
@@ -13,5 +13,13 @@
     </form>
 
     <button onclick="displayAllFiles()">Lade alle Datein</button>
-    <div id="list-files"></div>
+    <div id="list-files">
+        <div class="Info-card">
+            <span></span>
+            <h2>Name</h2>
+            <h2>Größe</h2>
+            <h2>Änderungs-Datum</h2>
+            <h2>Aktionen</h2>
+        </div>
+    </div>
 </body>

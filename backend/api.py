@@ -3,7 +3,8 @@ from fastapi.responses import FileResponse
 from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
-from os import walk
+import os
+
 
 # Erstellung der APP
 app = FastAPI()
@@ -18,11 +19,7 @@ app.add_middleware(CORSMiddleware,
 
 @app.get("/")
 def home():
-    return {
-        "message": "Server online!"
-    }
-
-
+    return {"message": "API erreichbar!"}
 
 @app.get("/download/{filename}")
 def download(filename: str):
@@ -39,32 +36,37 @@ def download(filename: str):
     # Gibt datei zurück
     return FileResponse(
         path=FILE,
-        filename=filename,
-        media_type="application/txt"
-    )
+        filename=filename
+        )
 
 @app.post("/upload")
 def upload(file: UploadFile = File(...)):
     if not FILE_DIR.exists():
         print("Kritischer Fehler, der Datein-Odner konnte nicht gefunden werden!")
         print("Fehler wird bereinigt!")
-        # Erstellung von Ordner
+        # Erstellung des Ordners
         Path("./files").mkdir(parents=True, exist_ok=True)
+
     # Speicher-Ort definieren
     FILE = FILE_DIR / file.filename
     # Read & Write Binarys 
     with open(FILE, "wb") as destination: 
-       # Setzt datei
+       # Setzt Datei
        shutil.copyfileobj(file.file, destination)
     return {"filename": file.filename}
-from flask import jsonify
-import os
+
+
 @app.get("/getFiles")
 async def getFiles():
     files = []
+    # Geht durch alle Datein in dem Path
     for filename in os.listdir(FILE_DIR):
+        # Erstellt Path für die Datei
+        # Normaler-Path + DateiName
         filepath = os.path.join(FILE_DIR, filename)
+        # Überprüft ob Path eine Datei ist
         if os.path.isfile(filepath):
+            # Holt sich die Statistiken über diese Datei
             stats = os.stat(filepath)
 
             files.append({
@@ -75,6 +77,4 @@ async def getFiles():
                 "path": filepath
             })
     
-    return {
-        "files": files
-    }
+    return {"files": files}

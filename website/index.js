@@ -3,7 +3,7 @@ download = "/download/";
 upload = "/upload/";
 getAllFiles = "/getFiles"
 
-async function getAllFiles()
+async function downloadFile()
 {
     try {
         const input = document.getElementById("InputField");
@@ -52,25 +52,41 @@ async function displayAllFiles()
             console.log("Fehler beim Fetchen!");
             return;
         }
-
+        
         const result = await response.json();
         const list = document.getElementById("list-files");
+        // Geht durch alle Datein, erstellt Element
         for (var i = 0; i < result["files"].length; i++)
         {
             var card = document.createElement("div");
             card.className = "card";
 
+            let settingsMenu = document.createElement("div");
+            settingsMenu.style.background = "green";
+            // Versteck das Menü
+            settingsMenu.style.display = "none";
+
+            var test = document.createElement("p");
+            test.textContent ="Wenn du das siehst funktioniert das Settings-Panel jedoch ist es noch nicht fertig!";
+            settingsMenu.appendChild(test);
+            
+            var lastModifiedDate = document.createElement("p");
+            let date = new Date(result["files"][i]["modified"] * 1000)
+            lastModifiedDate.textContent = date.toLocaleString("de-DE");
+
             var name = document.createElement("p");
             name.textContent = result["files"][i]["name"];
             
+            var icon = document.createElement("img");
+            icon.className = "file-icon";
+
+            // Holt sich den FileTyp anhand des Wortes nach dem Punk
             var fileType = result["files"][i]["name"].split(".").pop().toLowerCase();
             if (fileType === "png")
-            {
-                var icon = document.createElement("img");
                 icon.src = "images.jpg";
-                icon.className = "file-icon";
-                card.appendChild(icon);
-            }
+            else
+                icon.src = "textFile.png";
+
             
 
             var size = document.createElement("p");
@@ -78,8 +94,19 @@ async function displayAllFiles()
             fileSize = fileSize.toFixed(2);
             size.textContent = fileSize + "kb";
             
+            var button = document.createElement("button")
+            button.textContent = "⚙️";
+            button.addEventListener("click", () =>{
+                settingsMenu.style.display = settingsMenu.style.display == "none" ? "block" : "none"; 
+            })
+
+            card.appendChild(icon);
             card.appendChild(name);
             card.appendChild(size);
+            card.appendChild(lastModifiedDate);
+            card.appendChild(button);
+            card.appendChild(settingsMenu);
+            
             list.appendChild(card);
             
         }
@@ -89,5 +116,10 @@ async function displayAllFiles()
     catch (error)
     {
         console.error("Fetch-Error:",error)
+    }
+
+    function openMenu()
+    {
+        console.log("test");
     }
 }
