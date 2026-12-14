@@ -1,5 +1,5 @@
 import {api, upload} from "./config.js";
-import { displayAllFiles } from "./index.js";
+import { displayAllFiles, dataIsOk } from "./index.js";
 
 loadEvents();
 
@@ -67,6 +67,8 @@ function loadEvents()
 }
 
 function toggleUploadMenu() {
+    if (!dataIsOk)
+        return;
     const menu = document.getElementById("uploadMenu");
     if (menu == null)
         return;

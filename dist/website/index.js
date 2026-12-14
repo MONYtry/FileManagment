@@ -21,44 +21,40 @@ export async function displayAllFiles() {
         const resultLength = result["files"].length;
         if (resultLength == 0) {
             errorParagraph.textContent = "Ziemlich leer hier...";
+            dataIsOk = true;
             return;
         }
+        // Entfernung alter Daten
+        removeAllData(list);
         // Geht durch alle Datein, erstellt Element
         for (var i = 0; i < resultLength; i++) {
             // Hilfs-Variablen
             const currentFileName = result["files"][i]["name"];
-            const fileType = currentFileName.split(".").pop().toLowerCase();
             var card = document.createElement("div");
             card.className = "card";
             const settingsMenu = createSettingsMenu(currentFileName);
-            var lastModifiedDate = document.createElement("p");
+            var lastModifiedDateText = document.createElement("p");
             let date = new Date(result["files"][i]["modified"] * 1000);
-            lastModifiedDate.textContent = date.toLocaleString("de-DE");
+            lastModifiedDateText.textContent = date.toLocaleString("de-DE");
             var name = document.createElement("p");
             name.textContent = currentFileName;
             var icon = document.createElement("img");
             icon.className = "file-icon";
-            // Holt sich den FileTyp anhand des Wortes nach dem Punk
-            if (fileType == "png")
-                icon.src = "/images/images.jpg";
-            else if (fileType == "txt")
-                icon.src = "/images/textFile.png";
-            else
-                icon.src = "/images/fileNotFoundIcon.jpg";
+            // Setzt das Icon des Datei-Elements
+            getFileIcon(currentFileName, icon);
             var sizeText = document.createElement("p");
             var fileSize = result["files"][i]["size"] / 1000;
-            // Verantwortlich für das Anzeigen und berechnen für die Größe der Datei
-            const fileResponse = calculateFileType(fileSize);
+            const fileResponse = calculateFileType(fileSize); // Verantwortlich für das berechnen für die Größe der Datei
             sizeText.textContent = fileResponse.size + fileResponse.unit;
             var button = document.createElement("button");
             button.textContent = "⚙️";
             button.addEventListener("click", () => {
-                settingsMenu.style.display = settingsMenu.style.display == "none" ? "block" : "none";
+                settingsMenu.style.display = settingsMenu.style.display == "none" ? "block" : "none"; // Nutzung von simplem Ternary-Operator
             });
             card.appendChild(icon);
             card.appendChild(name);
             card.appendChild(sizeText);
-            card.appendChild(lastModifiedDate);
+            card.appendChild(lastModifiedDateText);
             card.appendChild(button);
             card.appendChild(settingsMenu);
             list.appendChild(card);
@@ -70,6 +66,15 @@ export async function displayAllFiles() {
         console.error("Fetch-Error:", error);
         dataIsOk = false;
         errorParagraph.innerHTML = `Datein konnten nicht geladen werden! <br> Bitte versuche es später erneut!`;
+        const menu = document.createElement("div");
+        menu.className = "no-connection";
+        const title = document.createElement("h2");
+        title.textContent = "Keine Verbindung..";
+        const description = document.createElement("p");
+        description.innerHTML = "Hey, es tut uns leid, wir können aktuell keine Verbindung herstellen <br> Bitte versuche es später erneut!";
+        menu.appendChild(title);
+        menu.appendChild(description);
+        document.body.appendChild(menu);
     }
 }
 function calculateFileType(size) {
@@ -128,4 +133,23 @@ function loadEvents() {
         return;
     }
     loadFileButton.addEventListener("click", displayAllFiles);
+}
+function removeAllData(list) {
+    // Entfernt alle Einträge bevor die neuen dazu kommen!
+    while (list.children.length > 1) {
+        if (list.lastElementChild == null)
+            break;
+        list.removeChild(list.lastElementChild);
+    }
+}
+function getFileIcon(fileName, icon) {
+    if (fileName == null)
+        return;
+    const fileType = fileName.split(".").pop()?.toLowerCase();
+    if (fileType == "png")
+        icon.src = "/images/images.jpg";
+    else if (fileType == "txt")
+        icon.src = "/images/textFile.png";
+    else
+        icon.src = "/images/fileNotFoundIcon.jpg";
 }

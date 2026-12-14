@@ -5,7 +5,6 @@ from fastapi.middleware.cors import CORSMiddleware
 import shutil
 import os
 
-
 # Erstellung der APP
 app = FastAPI()
 
@@ -35,10 +34,7 @@ def download(filename: str):
         return HTTPException(status_code=404,detail="Fail, file wasnt found!")
     
     # Gibt datei zurück
-    return FileResponse(
-        path=FILE,
-        filename=filename
-        )
+    return FileResponse(path=FILE, filename=filename)
 
 @app.post("/upload")
 def upload(file: UploadFile = File(...)):
@@ -86,8 +82,9 @@ async def deleteFile(file: str):
         return
     # Erstellt Path (simpler String)
     FILE = FILE_DIR / file
+
     # Falls die Datei nicht gefunden werden konnte, abbruch
-    if os.path.isfile(FILE) is None:
+    if not os.path.isfile(FILE):
         raise HTTPException(status_code=404,detail="Datei konnte nicht gefunden werden!")
     
     print(f"Datei {FILE} wird gelöscht")
