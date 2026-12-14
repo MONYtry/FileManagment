@@ -66,7 +66,7 @@ function loadEvents()
     })
 }
 
-function toggleUploadMenu() {
+export function toggleUploadMenu() {
     if (!dataIsOk)
         return;
     const menu = document.getElementById("uploadMenu");

@@ -50,7 +50,7 @@ function loadEvents() {
         toggleUploadMenu();
     });
 }
-function toggleUploadMenu() {
+export function toggleUploadMenu() {
     if (!dataIsOk)
         return;
     const menu = document.getElementById("uploadMenu");

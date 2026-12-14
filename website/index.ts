@@ -1,6 +1,8 @@
 import { api, getAllFiles, errorParagraph } from "./config.js";
 import { deleteFile } from "./delete.js";
 import { downloadFile } from "./download.js";
+import { toggleUploadMenu } from "./upload.js";
+
 export var dataIsOk: boolean;
 export let settingsMenu: HTMLDivElement;
 
@@ -28,13 +30,21 @@ export async function displayAllFiles()
         const resultLength = result["files"].length;
         if (resultLength == 0)
         {
-            errorParagraph.textContent = "Ziemlich leer hier...";
             dataIsOk = true;
+
+            const parent = document.getElementById("infobox");
+            
+            if (parent == null) return; 
+            if (document.getElementById("tipCard") != null) return;
+            const infoCard = createCard();
+
+            parent.appendChild(infoCard);
+
             return;
         }
 
         // Entfernung alter Daten
-        removeAllData(list);
+        removeAllData(list, 1);
 
         // Geht durch alle Datein, erstellt Element
         for (var i = 0; i < resultLength; i++)
@@ -104,6 +114,46 @@ export async function displayAllFiles()
         menu.appendChild(description);
         document.body.appendChild(menu);
     }
+}
+
+function createCard()
+{
+    const card = document.createElement("div");
+    card.className = "info-bar";
+    card.id = "tipCard";
+
+    const name = document.createElement("h3");
+    name.textContent = "Info";
+
+    const description = document.createElement("p");
+    description.textContent = "Hey dein Odner scheint leer zu sein, lade hier Datein hoch und verwalte sie!";
+
+    const pressMe = document.createElement("p");
+    pressMe.textContent = "Klicke hier!";
+    pressMe.className = "uploadPressMe";
+    pressMe.addEventListener("click", () => {
+        toggleUploadMenu();
+    });
+
+    const button = document.createElement("button");
+    button.textContent = "❌";
+    button.addEventListener("click", () => {
+        closeTip();
+    })
+    card.appendChild(name);
+    card.appendChild(description);
+    card.appendChild(pressMe);
+    card.appendChild(button);
+
+    return card;
+}
+
+function closeTip()
+{
+    const tip = document.getElementById("tipCard");
+    if (tip == null)
+        return;
+    tip.style.display = tip.style.display == "none" ? "block" : "none";
 }
 
 function calculateFileType(size: number)
@@ -178,10 +228,10 @@ function loadEvents()
     loadFileButton.addEventListener("click", displayAllFiles);
 }
 
-function removeAllData(list: HTMLElement)
+function removeAllData(list: HTMLElement, maxValue: number)
 {
     // Entfernt alle Einträge bevor die neuen dazu kommen!
-    while (list.children.length > 1) {
+    while (list.children.length > maxValue) {
         if (list.lastElementChild == null) break;
         list.removeChild(list.lastElementChild);
     }
@@ -198,6 +248,6 @@ function getFileIcon(fileName: string, icon: HTMLImageElement)
         icon.src = "/images/images.jpg";
     else if (fileType == "txt")
         icon.src = "/images/textFile.png";
-    else
+    else 
         icon.src = "/images/fileNotFoundIcon.jpg"
 }
