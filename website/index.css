@@ -219,3 +219,7 @@ background: #fffef5;
     text-decoration: underline;
     transform: translateY(-1px);
 }
+
+h1{
+    text-align: center;
+}
