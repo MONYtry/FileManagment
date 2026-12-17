@@ -2,24 +2,30 @@
     <meta charset="utf-8">
     <link rel="stylesheet" type="text/css" href="index.css">
 </head>
+
 <body>
-    <div id="infobox"></div>
-    <h1>Home-Cloud</h1>
     <script src="../dist/website/config.js" defer type="module"></script>
     <script src="../dist/website/index.js" defer type="module"></script>
     <script src="../dist/website/download.js" defer type="module"></script>
     <script src="../dist/website/delete.js" defer type="module"></script>
     <script src="../dist/website/upload.js" defer type="module"></script>
     <script src="../dist/website/helper.js" defer type="module"></script>
+    <script src="../dist/website/info.js" defer type="module"></script>
+
+    <div id="infobox"> </div>
+
+    <div class="heading">
+        <h1>Home-Cloud</h1> <img src="/images/cloud.png" width="50px" height="50px">
+    </div>
 
     <p id="errorMessage"></p>
+
     <div class="actionButtons">
         <button id="loadFiles" class="green actionButton">🔁 Laden</button>
-        <button class="info actionButton">ℹ️ Info</button>
+        <button id="infoButton" class="info actionButton">ℹ️ Info</button>
         <button id="uploadMenuButton" class="red actionButton">☁️ Hochladen</button>
     </div>
     
-
     <div id="list-files">
         <div class="Info-card">
             <span></span>
@@ -41,8 +47,8 @@
             </form>
         </div>
     </div>
-</body>
 
+</body>
 
 <footer>
     Made by <a href="https://github.com/MONYtry" id="aboutMony">MONY</a> with ♥️

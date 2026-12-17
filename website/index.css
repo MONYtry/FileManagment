@@ -21,7 +21,7 @@ h1 {
     margin-top: 30px;
     margin-bottom: 30px;
 
-    font-size: 38px;
+    font-size: 43px;
     font-weight: 800;
     letter-spacing: -1.5px;
 
@@ -71,6 +71,12 @@ footer {
     padding: 10px 20px;
     font-family: Arial, Helvetica, sans-serif;
 }
+.heading
+{
+    display: flex;
+    justify-content: center;
+}
+
 
 .Info-card {
     background-color: var(--primary);
@@ -290,7 +296,7 @@ footer {
     padding: 10px;
     width: 6%;
     
-    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.259);
     
     text-align: center;
     
@@ -302,7 +308,7 @@ footer {
     transition: 0.2s ease;
 }
 .actionButton:hover{
-    transform: scale(1.05);
+    transform: scale(1.02);
 }
 
 .actionButtons {
@@ -335,5 +341,90 @@ footer {
     backdrop-filter: blur(10.6px);
     -webkit-backdrop-filter: blur(10.6px);
 
-    z-index: 999;
+    z-index: 1;
+}
+
+#commitAmount{
+    text-align: center;
+}
+
+#infoMenu{
+    background-color: var(--primary);
+
+    border-radius: 5px;
+    text-align: center;
+
+    width: 50%;
+    height: fit-content;
+
+    position:absolute;
+    left: 50%;
+    transform: translate(-50%);
+
+    z-index: 2;
+}
+
+#infoMenu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 50%;
+    min-width: 300px;
+    max-width: 600px;
+    height: fit-content;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: var(--primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 15px;
+
+    color: white;
+    text-align: center;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+
+    z-index: 1000;
+}
+
+#infoMenu h1 {
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+        
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    margin: 0 0 25px 0;
+}
+
+#infoMenu button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 8px;
+
+    padding: 8px 10px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#infoMenu button:hover {
+    background: rgba(255, 70, 70, 0.25);
+    transform: scale(1.1);
+}
+
+#infoMenu p {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
 }

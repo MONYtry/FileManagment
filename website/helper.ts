@@ -24,3 +24,6 @@ export function sendError(message: string)
     console.error(message);
     return true;
 }
+
+
+
