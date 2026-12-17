@@ -1,6 +1,7 @@
 import { api, getAllFiles, errorParagraph } from "./config.js";
 import { deleteFile } from "./delete.js";
 import { downloadFile } from "./download.js";
+import { sendError } from "./helper.js";
 import { toggleUploadMenu } from "./upload.js";
 
 export var dataIsOk: boolean;
@@ -97,8 +98,7 @@ export async function displayAllFiles()
     }
     catch (error)
     {
-        console.error("Fetch-Error:",error);
-        
+        sendError("Fetch-Error: "+ error);
         dataIsOk = false;
 
         const menu = document.createElement("div");
@@ -187,6 +187,7 @@ function createSettingsMenu(fileName: string)
 
     var deleteButton = document.createElement("button");
     deleteButton.textContent = "Löschen";
+    
     // Nutzung der Arrow Function
     // Es wird genutzt um Code nicht direkt auszuführen
     deleteButton.onclick = () => deleteFile(fileName);
@@ -221,7 +222,7 @@ function loadEvents()
     const loadFileButton = document.getElementById("loadFiles");
     if (loadFileButton == null)
     {
-        console.error("Button konnte nicht gefunden werden!");
+        sendError("Refresh-Button konnte nicht gefunden werden!");
         return;
     }
     loadFileButton.addEventListener("click", displayAllFiles);

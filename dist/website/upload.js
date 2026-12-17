@@ -1,5 +1,6 @@
 import { api, upload } from "./config.js";
 import { displayAllFiles, dataIsOk } from "./index.js";
+import { sendError } from "./helper.js";
 loadEvents();
 export async function uploadFile(event) {
     // Verhindert seiten Reload
@@ -17,13 +18,14 @@ export async function uploadFile(event) {
         return;
     var formData = new FormData(form);
     formData.append("file", file);
+    // Sendet eine POST-Anfrage an den Server mit dem Inhalt des Forms
     const response = await fetch(api + upload, {
         method: "POST",
         body: formData
     });
     if (!response.ok) {
-        console.error("Etwas ist bei dem Upload schief gelaufen...");
-        return;
+        if (sendError("Etwas ist bei dem Upload schief gelaufen..."))
+            return;
     }
     await displayAllFiles();
     toggleUploadMenu();
@@ -54,7 +56,11 @@ export function toggleUploadMenu() {
     if (!dataIsOk)
         return;
     const menu = document.getElementById("uploadMenu");
-    if (menu == null)
+    const background = document.getElementById("backgroundBlur");
+    if (menu == null || background == null)
         return;
-    menu.style.display = menu.style.display == "none" ? "block" : "none";
+    // Nutzung von einem Bool weil ich keinen Repeditiven Code haben wollte 
+    const isOpen = menu.style.display != "block";
+    menu.style.display = isOpen ? "block" : "none";
+    background.style.display = isOpen ? "block" : "none";
 }

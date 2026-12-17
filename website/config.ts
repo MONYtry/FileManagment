@@ -5,7 +5,4 @@ export const upload = "/upload/";
 export const getAllFiles = "/getFiles";
 
 
-
 export const errorParagraph = document.getElementById("errorMessage");
-
-

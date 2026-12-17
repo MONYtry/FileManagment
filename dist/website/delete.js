@@ -1,4 +1,5 @@
 import { api, errorParagraph } from "./config.js";
+import { sendError } from "./helper.js";
 import { settingsMenu, displayAllFiles } from "./index.js";
 // fileName: string definiert das es ein String ist welcher erwartet wird!
 // Promise<Void> bedeutet das die Function asyncron ist
@@ -16,6 +17,6 @@ export async function deleteFile(fileName) {
         settingsMenu.style.display = "none";
     }
     catch (error) {
-        console.error("Fehler", error);
+        sendError("Fehler: " + error);
     }
 }

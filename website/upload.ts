@@ -1,5 +1,6 @@
 import {api, upload} from "./config.js";
 import { displayAllFiles, dataIsOk } from "./index.js";
+import { sendError } from "./helper.js";
 
 loadEvents();
 
@@ -11,6 +12,7 @@ export async function uploadFile(event: Event): Promise<void> {
     let fileElement = document.getElementById("upload") as HTMLInputElement;
     if (fileElement == null)
         return;
+
     // Nutzung von ?. bedeutet das selbe wie if (element == null) return undefined 
     let file = fileElement.files?.[0];
     if (file == null)
@@ -23,14 +25,15 @@ export async function uploadFile(event: Event): Promise<void> {
     var formData = new FormData(form)
     formData.append("file", file);
 
+    // Sendet eine POST-Anfrage an den Server mit dem Inhalt des Forms
     const response = await fetch(api + upload,{
         method: "POST",
         body: formData
     });
     if (!response.ok)
     {
-        console.error("Etwas ist bei dem Upload schief gelaufen...");
-        return;
+        if (sendError("Etwas ist bei dem Upload schief gelaufen..."))
+            return;
     }
 
     await displayAllFiles();
@@ -69,9 +72,17 @@ function loadEvents()
 export function toggleUploadMenu() {
     if (!dataIsOk)
         return;
+
     const menu = document.getElementById("uploadMenu");
-    if (menu == null)
+    const background = document.getElementById("backgroundBlur");
+
+    if (menu == null || background == null)
         return;
-    menu.style.display = menu.style.display == "none" ? "block" : "none";
+
+    // Nutzung von einem Bool weil ich keinen Repeditiven Code haben wollte 
+    const isOpen = menu.style.display != "block";
+
+    menu.style.display = isOpen ? "block" : "none";
+    background.style.display = isOpen ? "block" : "none";
 }
 

@@ -1,6 +1,7 @@
 import { api, getAllFiles, errorParagraph } from "./config.js";
 import { deleteFile } from "./delete.js";
 import { downloadFile } from "./download.js";
+import { sendError } from "./helper.js";
 import { toggleUploadMenu } from "./upload.js";
 export var dataIsOk;
 export let settingsMenu;
@@ -70,7 +71,7 @@ export async function displayAllFiles() {
         console.log(result);
     }
     catch (error) {
-        console.error("Fetch-Error:", error);
+        sendError("Fetch-Error: " + error);
         dataIsOk = false;
         const menu = document.createElement("div");
         menu.className = "no-connection";
@@ -166,7 +167,7 @@ function createSettingsMenu(fileName) {
 function loadEvents() {
     const loadFileButton = document.getElementById("loadFiles");
     if (loadFileButton == null) {
-        console.error("Button konnte nicht gefunden werden!");
+        sendError("Refresh-Button konnte nicht gefunden werden!");
         return;
     }
     loadFileButton.addEventListener("click", displayAllFiles);

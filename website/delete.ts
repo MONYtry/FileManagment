@@ -1,4 +1,5 @@
 import { api, errorParagraph } from "./config.js";
+import { sendError } from "./helper.js";
 import { settingsMenu, displayAllFiles } from "./index.js";
 
 // fileName: string definiert das es ein String ist welcher erwartet wird!
@@ -19,6 +20,6 @@ export async function deleteFile(fileName: string): Promise<void> {
 
     }
     catch (error: unknown) {
-        console.error("Fehler", error);
+        sendError("Fehler: " + error);
     }
 }

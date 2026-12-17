@@ -1,4 +1,3 @@
-"use strict";
 function openInNewTab(url) {
     if (!url)
         return;
@@ -14,3 +13,9 @@ document.getElementById("aboutMony")?.addEventListener("click", (event) => {
     event.preventDefault();
     openInNewTab("https://github.com");
 });
+export function sendError(message) {
+    if (message == null)
+        return false;
+    console.error(message);
+    return true;
+}

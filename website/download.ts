@@ -1,4 +1,5 @@
 import { api, download } from "./config.js";
+import { sendError } from "./helper.js";
 
 // Nuzung von Promise<voi> zum deklarieren einer asyncronen function
 export async function downloadFile(file: string): Promise<void>
@@ -8,6 +9,6 @@ export async function downloadFile(file: string): Promise<void>
     }
     catch (error)
     {
-        console.error("Fehler: Datei konnte nicht gefunden werden!");
+        sendError("Fehler: Datei konnte nicht gefunden werden!");
     }
 }

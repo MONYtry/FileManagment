@@ -14,3 +14,13 @@ document.getElementById("aboutMony")?.addEventListener("click", (event) => {
 
     openInNewTab("https://github.com");
 });
+
+
+export function sendError(message: string)
+{
+    if (message == null)
+        return false;
+
+    console.error(message);
+    return true;
+}
