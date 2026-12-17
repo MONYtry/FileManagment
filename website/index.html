@@ -10,9 +10,15 @@
     <script src="../dist/website/download.js" defer type="module"></script>
     <script src="../dist/website/delete.js" defer type="module"></script>
     <script src="../dist/website/upload.js" defer type="module"></script>
+    <script src="../dist/website/helper.js" defer type="module"></script>
 
     <p id="errorMessage"></p>
-    <button id="loadFiles">Lade alle Datein</button>
+    <div class="actionButtons">
+        <button id="loadFiles" class="green actionButton">🔁 Laden</button>
+        <button class="info actionButton">ℹ️ Info</button>
+        <button id="uploadMenuButton" class="red actionButton">☁️ Hochladen</button>
+    </div>
+    
 
     <div id="list-files">
         <div class="Info-card">
@@ -24,7 +30,6 @@
         </div>
     </div>
 
-    <button id="uploadMenuButton">Hochladen..</button>
 
     <div id="uploadMenu">
         <button id="closeButton">❌</button>
@@ -36,3 +41,8 @@
         </form>
     </div>
 </body>
+
+
+<footer>
+    Made by <a href="https://github.com/MONYtry" id="aboutMony">MONY</a> with ♥️
+</footer>

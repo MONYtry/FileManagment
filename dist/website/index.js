@@ -72,7 +72,6 @@ export async function displayAllFiles() {
     catch (error) {
         console.error("Fetch-Error:", error);
         dataIsOk = false;
-        errorParagraph.innerHTML = `Datein konnten nicht geladen werden! <br> Bitte versuche es später erneut!`;
         const menu = document.createElement("div");
         menu.className = "no-connection";
         const title = document.createElement("h2");

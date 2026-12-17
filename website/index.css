@@ -1,16 +1,48 @@
+:root {
+    --background: #F8F7F0;
+    --card: #EEEBDD;
+    --primary: #f6edc6;
+    --primary-hover: #C9B875;
+    --text: #39382F;
+    --text-muted: #858477;
+    --danger: #D97979;
+    --button: #ebe1c4;
+    --info: #7797ffee;
+}
+
+body {
+    margin: 0 auto;
+    background-color: var(--background);
+}
+
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+footer {
+    background-color: rgb(132, 132, 245);
+    
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    
+    color: white;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    padding: 15px 0;
+}
+
 #list-files 
 {
     display: grid;
     grid-template-columns: repeat(1, 100%);
     gap: 20px;
 }
-body{
-    margin: 0 auto;
-}
 
-h1{
-    font-family: Arial, Helvetica, sans-serif;
-}
 
 .Info-card,
 .card {
@@ -24,7 +56,7 @@ h1{
 }
 
 .Info-card {
-    background-color: beige;
+    background-color: var(--primary);
 }
 
 .card {
@@ -44,7 +76,7 @@ h1{
     margin-bottom: 25px;
 }
 .settingsMenu{
-background: #fffef5;
+    background: #fffef5;
 
     border-radius: 24px;
 
@@ -166,8 +198,8 @@ background: #fffef5;
 }
 
 .info-bar h3 {
-    background: #f7e9a5;
-    color: #393323;
+    background: rgb(133, 133, 241);
+    color: white;
 
     min-width: 55px;
     height: 38px;
@@ -206,7 +238,7 @@ background: #fffef5;
 
     text-decoration: none;
     cursor: pointer;
-    color: #8b7531;
+    color: var(--danger);
 
     font-weight: 600;
     margin-left: 3px;
@@ -215,11 +247,53 @@ background: #fffef5;
 }
 
 .uploadPressMe:hover {
-    color: #b49a42;
     text-decoration: underline;
     transform: translateY(-1px);
 }
 
-h1{
+
+.actionButton.red {
+    background: var(--danger);
+    color: white;
+}
+
+.actionButton.info{
+    background-color: var(--info);
+    color: white;
+}
+.actionButton.green{
+    background-color: rgb(156, 207, 163);
+}
+
+.actionButton
+{
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 10px;
+    width: 6%;
+    
+    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.5);
+    
     text-align: center;
+    
+    border: none;
+    border-radius: 5px;
+
+    background-color: var(--button);
+}
+
+
+.actionButtons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 50px;
+
+    margin-bottom: 10px;
+    padding: 0 20px;
+
+    background-color: var(--primary);
 }

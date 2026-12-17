@@ -250,3 +250,4 @@ function getFileIcon(fileName: string, icon: HTMLImageElement)
     else 
         icon.src = "/images/fileNotFoundIcon.jpg"
 }
+
