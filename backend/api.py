@@ -11,6 +11,8 @@ app = FastAPI()
 FILE_DIR = Path(__file__).resolve().parent.parent / "files"
 FILE_DIR.mkdir(parents=True, exist_ok=True)
 
+CURRENT_DIR = FILE_DIR
+
 app.add_middleware(CORSMiddleware,
                    allow_origins=["http://127.0.0.1:5500"],
                    allow_methods=["*"],
@@ -23,29 +25,44 @@ def home():
 
 @app.get("/download/{filename}")
 def download(filename: str):
+    global CURRENT_DIR
+    
     # Erstellt Path
-    if FILE_DIR is None:
-        print("Falscher Path")
-        
-    FILE = FILE_DIR / filename
+    if filename is None:
+        return
+
+    safeCopie = CURRENT_DIR / filename
+    if checkIfAllowed(safeCopie) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    
+    FILE = safeCopie
 
     # Falls die Datei keine Datei ist, abbruch
     if not FILE.is_file():
-        return HTTPException(status_code=404,detail="Fail, file wasnt found!")
+        raise HTTPException(status_code=404,detail="Fail, file wasnt found!")
     
     # Gibt datei zurück
     return FileResponse(path=FILE, filename=filename)
 
 @app.post("/upload")
 def upload(file: UploadFile = File(...)):
-    if not FILE_DIR.exists():
+    
+    
+    global CURRENT_DIR
+    
+    if not CURRENT_DIR.exists():
         print("Kritischer Fehler, der Datein-Odner konnte nicht gefunden werden!")
         print("Fehler wird bereinigt!")
         # Erstellung des Ordners
-        Path(FILE_DIR).mkdir(parents=True, exist_ok=True)
+        Path(CURRENT_DIR).mkdir(parents=True, exist_ok=True)
 
     # Speicher-Ort definieren
-    FILE = FILE_DIR / file.filename
+    safeCopie = CURRENT_DIR / file.filename
+
+    if checkIfAllowed(safeCopie) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    FILE = safeCopie
+
     # Read & Write Binarys 
     with open(FILE, "wb") as destination: 
        # Setzt Datei
@@ -55,12 +72,17 @@ def upload(file: UploadFile = File(...)):
 
 @app.get("/getFiles")
 async def getFiles():
+    global CURRENT_DIR
+
+    if checkIfAllowed(CURRENT_DIR) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    
     files = []
     # Geht durch alle Datein in dem Path
-    for filename in os.listdir(FILE_DIR):
+    for filename in os.listdir(CURRENT_DIR):
         # Erstellt Path für die Datei
         # Normaler-Path + DateiName
-        filepath = os.path.join(FILE_DIR, filename)
+        filepath = os.path.join(CURRENT_DIR, filename)
         # Überprüft ob Path eine Datei ist
         if os.path.isfile(filepath):
             # Holt sich die Statistiken über diese Datei
@@ -73,15 +95,18 @@ async def getFiles():
                 "modified": stats.st_mtime,
                 "path": filepath
             })
-    
     return {"files": files}
 
 @app.delete("/delete/{file}")
 async def deleteFile(file: str):
+    global CURRENT_DIR
     if file is None:
         return
     # Erstellt Path (simpler String)
-    FILE = FILE_DIR / file
+    safeCopie = CURRENT_DIR / file
+    if checkIfAllowed(safeCopie) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    FILE = safeCopie
 
     # Falls die Datei nicht gefunden werden konnte, abbruch
     if not os.path.isfile(FILE):
@@ -90,5 +115,87 @@ async def deleteFile(file: str):
     print(f"Datei {FILE} wird gelöscht")
     os.remove(FILE)
     return {"status": "200"}
+
+@app.post("/newFolder/{foldername}")
+async def createFolder(foldername: str):
+    if foldername is None:
+        return {"message": "No foldername was given"}
     
+    global CURRENT_DIR
     
+    safeCopie = CURRENT_DIR / foldername
+    if checkIfAllowed(safeCopie) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    
+    FILE = safeCopie
+    if FILE.exists():
+        return {"message": "Folder already exists!"}
+    FILE.mkdir(parents=True,exist_ok=True)
+
+    return {"message": "Folder was created successfully!"}
+
+
+@app.get("/goTo/{directory}")
+async def goIntoDirectory(directory: str):    
+    if directory is None:
+        return
+    
+    global CURRENT_DIR
+    if not CURRENT_DIR.is_dir():
+        raise HTTPException(status_code=404, detail="Current Directory wasn't found")
+    
+    # Sicherheits-Kopie 
+    target_DIR = CURRENT_DIR / directory
+    if not target_DIR.is_dir():
+        return
+    if checkIfAllowed(target_DIR) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    
+    CURRENT_DIR = target_DIR
+
+    files = []
+
+    for filename in os.listdir(CURRENT_DIR):
+        filepath = os.path.join(CURRENT_DIR, filename)
+        # Überprüft ob Path eine Datei ist
+        if os.path.isfile(filepath):
+            # Holt sich die Statistiken über diese Datei
+            stats = os.stat(filepath)
+        
+            files.append({
+                "name": filename,
+                "size": stats.st_size,
+                "created": stats.st_ctime,
+                "modified": stats.st_mtime,
+                "path": filepath
+                    })
+            
+    return {"files": files}
+
+@app.get("/goBack")
+def goBack():
+    global CURRENT_DIR
+
+    if checkIfAllowed(CURRENT_DIR.parent) is False:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    
+    CURRENT_DIR = CURRENT_DIR.parent
+    return CURRENT_DIR
+
+@app.get("/currentDirectory")
+async def getDirectory():
+    return {"path": str(CURRENT_DIR)}
+
+
+def checkIfAllowed(targetFolder: Path):
+    if targetFolder is None:
+        return False
+    
+    ROOT_DIR_RESOLVED = FILE_DIR.resolve()
+    targetFolder_resolved = targetFolder.resolve()
+
+    if targetFolder_resolved.is_relative_to(ROOT_DIR_RESOLVED):
+        print("Zugriff erlaubt")
+    else:
+        print("Keine Berechtigung")
+        return False

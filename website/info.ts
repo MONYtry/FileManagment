@@ -2,8 +2,6 @@
 async function setup() {
     const infoButton = document.getElementById("infoButton");
     
-    console.log("Geclickt!");
-
     if (infoButton == null)
         return;
 
@@ -58,9 +56,6 @@ function toggleMenu()
     background.style.display = isOpen ? "block" : "none";
 }
 
-setup();
-
-
 async function getCommitAmount(): Promise<number> {
     const response = await fetch(`https://api.github.com/repos/MONYtry/FileManagment/commits`);
 
@@ -70,3 +65,7 @@ async function getCommitAmount(): Promise<number> {
     const commits = await response.json();
     return commits.length;
 }
+
+
+
+setup();

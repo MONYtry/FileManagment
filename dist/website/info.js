@@ -1,7 +1,6 @@
 "use strict";
 async function setup() {
     const infoButton = document.getElementById("infoButton");
-    console.log("Geclickt!");
     if (infoButton == null)
         return;
     infoButton.addEventListener("click", () => {
@@ -45,7 +44,6 @@ function toggleMenu() {
     menu.style.display = isOpen ? "block" : "none";
     background.style.display = isOpen ? "block" : "none";
 }
-setup();
 async function getCommitAmount() {
     const response = await fetch(`https://api.github.com/repos/MONYtry/FileManagment/commits`);
     if (!response.ok)
@@ -53,3 +51,4 @@ async function getCommitAmount() {
     const commits = await response.json();
     return commits.length;
 }
+setup();
