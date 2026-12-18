@@ -8,8 +8,11 @@ export let settingsMenu;
 displayAllFiles();
 loadEvents();
 export async function displayAllFiles() {
-    if (errorParagraph == null)
+    console.log("Datein werden geladen");
+    if (errorParagraph == null) {
+        console.error("Der Error-paragraph wurde nicht gefunden!");
         return;
+    }
     try {
         const response = await fetch(api + getAllFiles);
         if (!response.ok) {
@@ -30,6 +33,7 @@ export async function displayAllFiles() {
                 return;
             const infoCard = createCard();
             parent.appendChild(infoCard);
+            console.log("Es wurden keine Datein gefunden!");
             return;
         }
         // Entfernung alter Daten

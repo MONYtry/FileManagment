@@ -12,8 +12,13 @@ loadEvents();
 
 export async function displayAllFiles()
 {
+    console.log("Datein werden geladen");
     if (errorParagraph == null)
+    {
+        console.error("Der Error-paragraph wurde nicht gefunden!");
         return;
+    }
+        
     try 
     {
         const response = await fetch(api + getAllFiles);
@@ -40,7 +45,7 @@ export async function displayAllFiles()
             const infoCard = createCard();
 
             parent.appendChild(infoCard);
-
+            console.log("Es wurden keine Datein gefunden!");
             return;
         }
 
@@ -225,6 +230,7 @@ function loadEvents()
         sendError("Refresh-Button konnte nicht gefunden werden!");
         return;
     }
+    
     loadFileButton.addEventListener("click", displayAllFiles);
 }
 
