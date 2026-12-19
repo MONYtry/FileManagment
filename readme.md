@@ -10,7 +10,6 @@ And because I'm able to code I had to give it a try. I know that my Project won'
 
 ## ToDo
 - Login
-- Folder creation
 - Moving files
 - Automatic Backups on a diffrent Disk
 
