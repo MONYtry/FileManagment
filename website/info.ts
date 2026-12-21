@@ -49,7 +49,8 @@ function toggleMenu()
     const menu = document.getElementById("infoMenu");
     const background = document.getElementById("backgroundBlur");
 
-    if (!menu || !background) return;
+    if (!menu || !background) 
+        return;
 
     const isOpen = menu.style.display != "block";
     menu.style.display = isOpen ? "block" : "none";
@@ -65,7 +66,5 @@ async function getCommitAmount(): Promise<number> {
     const commits = await response.json();
     return commits.length;
 }
-
-
 
 setup();

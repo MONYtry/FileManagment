@@ -13,5 +13,10 @@ And because I'm able to code I had to give it a try. I know that my Project won'
 - Moving files
 - Automatic Backups on a diffrent Disk
 
+## Important & Quick Todo
+- Design of Buttons
+- Only showing the back option if there is an REAL going back
+- Popup menu for creating folder
+- Safty-Check for fileCreation
 **🚩 Please Note that this project isn't finished or prod-ready!**
 

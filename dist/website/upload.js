@@ -1,5 +1,5 @@
 import { api, upload } from "./config.js";
-import { displayAllFiles, dataIsOk } from "./index.js";
+import { displayAllFiles, dataIsOk } from "./file.js";
 import { sendError } from "./helper.js";
 loadEvents();
 export async function uploadFile(event) {
@@ -64,25 +64,3 @@ export function toggleUploadMenu() {
     menu.style.display = isOpen ? "block" : "none";
     background.style.display = isOpen ? "block" : "none";
 }
-function readUpload() {
-    const inputfield = document.getElementById("newFolder");
-    const button = document.getElementById("createFolder");
-    if (!inputfield || !button)
-        return;
-    button.addEventListener("click", () => {
-        const name = inputfield.value.trim();
-        if (!name)
-            return;
-        uploadFolder(name);
-    });
-}
-async function uploadFolder(name) {
-    const response = await fetch(api + "/newFolder/" + encodeURIComponent(name), {
-        method: "POST"
-    });
-    if (!response.ok)
-        return;
-    const data = await response.json();
-    console.log("Antwort:" + data['message']);
-}
-readUpload();

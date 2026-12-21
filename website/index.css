@@ -364,7 +364,8 @@ footer {
     z-index: 2;
 }
 
-#infoMenu {
+#infoMenu,
+#ErrorPopup {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -382,7 +383,7 @@ footer {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 15px;
 
-    color: white;
+    color: var(--text);
     text-align: center;
 
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
@@ -427,4 +428,87 @@ footer {
 #infoMenu p {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text);
+}
+
+
+.folderControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 40px;
+    margin-bottom: 20px;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.createFolderGroup {
+    display: flex;
+    gap: 8px;
+}
+
+#newFolder {
+    padding: 12px 15px;
+    width: 220px;
+
+    background: #fffef5;
+    color: var(--text);
+
+    border: 1px solid var(--primary-hover);
+    border-radius: 12px;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: 0.2s;
+}
+
+#newFolder:focus {
+    border-color: var(--primary-hover);
+    box-shadow: 0 0 8px rgba(201, 184, 117, 0.3);
+}
+
+#newFolder::placeholder {
+    color: var(--text-muted);
+}
+
+#folderControls button,
+.folderControls button {
+    border: none;
+    border-radius: 12px;
+
+    padding: 11px 16px;
+
+    background: var(--button);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.folderControls button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.folderActions {
+    display: flex;
+    gap: 10px;
+}
+
+#deleteFolder {
+    background: var(--danger);
+    color: white;
+}
+
+#deleteFolder:hover {
+    background: #c96565;
+}
+
+#goBack {
+    background: var(--primary);
 }
