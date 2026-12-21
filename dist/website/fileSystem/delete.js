@@ -2,6 +2,7 @@ import { api } from "./config.js";
 import { sendError } from "./helper.js";
 import { displayAllFiles } from "./file.js";
 import { settingsMenu } from "./card.js";
+import { sendErrorPopup } from "./error.js";
 // fileName: string definiert das es ein String ist welcher erwartet wird!
 // Promise<Void> bedeutet das die Function asyncron ist
 export async function deleteFile(fileName) {

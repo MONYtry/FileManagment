@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
 import os
+from backend.login import add_credentials_to_database
 
 # Erstellung der APP
 app = FastAPI()
@@ -245,3 +246,10 @@ def checkIfAllowed(targetFolder: Path):
     else:
         print("Keine Berechtigung")
         return False
+
+@app.post("/loginU={username}P={password}")
+async def inisiatelogin(username: str, password: str):
+    if password == "" or password == "":
+        return {"message": "Forbidden method"}
+    
+    add_credentials_to_database(username, password)
