@@ -149,6 +149,38 @@ async def createFolder(foldername: str):
     return {"message": "Folder was created successfully!"}
 
 
+@app.delete("/deleteFolder/{foldername}")
+async def deleteFolder(foldername: str):
+    if foldername is None:
+        return 
+        {
+            "message": "No foldername was given",
+            "status_code": "404"
+        }
+
+    global CURRENT_DIR
+    safeCopie = CURRENT_DIR / foldername
+    if checkIfAllowed(safeCopie) is False:
+        return {
+            "message": "You cannot delete this folder",
+            "status_code": "403"
+        }
+    
+    if safeCopie.exists() and safeCopie.is_dir():
+        # Entfernt Ordner samt Inhalt
+        shutil.rmtree(safeCopie)
+        print(f"{safeCopie} wurde erfolgreich gelöscht!")
+        return{
+            "message": "You've successfully deleted " + foldername,
+            "status_code": "202"
+        }
+    else:
+        print("Der angebene Path: " + foldername + " konnte nicht gefunden werden")
+    return {
+        "message": "No foldername was found",
+        "status_code": "404"
+    }
+
 @app.get("/goTo/{directory}")
 async def goIntoDirectory(directory: str):    
     if directory is None:

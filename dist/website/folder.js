@@ -7,11 +7,11 @@ function setupEvents() {
     buttonBack.addEventListener("click", async () => {
         goBackFunc();
     });
-    const testButton = document.getElementById("test");
-    if (!testButton)
+    const folderDeleteButton = document.getElementById("deleteFolder");
+    if (!folderDeleteButton)
         return;
-    testButton.addEventListener("click", () => {
-        getAllFolders();
+    folderDeleteButton.addEventListener("click", () => {
+        deleteFolder("test");
     });
 }
 async function goToFolder(path) {
@@ -106,6 +106,26 @@ export async function getAllFolders() {
     }
     catch (error) {
         console.error("Error:", error);
+    }
+}
+async function deleteFolder(path) {
+    try {
+        console.log("Aufgerufen");
+        const response = await fetch(api + "/deleteFolder/Test123", {
+            method: "DELETE"
+        });
+        if (!response.ok)
+            return;
+        const data = await response.json();
+        console.log(data.message);
+        if (data.status_code == 202)
+            console.log("Erfolgreich gelöscht!");
+        else
+            console.log("Etwas ist schiefgelaufen!");
+        displayAllFiles();
+    }
+    catch (error) {
+        console.error("Error", error);
     }
 }
 setupEvents();
