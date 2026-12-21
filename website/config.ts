@@ -7,5 +7,5 @@ export const getCurrentDirectory = "/currentDirectory";
 export const goBack = "/goBack";
 export const goTo = "/goTo/"
 
-
-export const errorParagraph = document.getElementById("errorMessage");
+export const Prefix_LOG = "[LOG]";
+export const Prefix_ERROR = "[ERROR]";

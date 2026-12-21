@@ -1,5 +1,5 @@
 import { api, getAllFiles, getCurrentDirectory, goBack, goTo } from "./config.js";
-import { displayAllFiles, removeAllData } from "./index.js";
+import { displayAllFiles, removeAllData } from "./file.js";
 
 function setupEvents() {
     const buttonBack = document.getElementById("goBack");
@@ -79,22 +79,22 @@ async function goBackFunc() {
     }
 }
 
-export async function getAllFolders() {
+export async function getAllFolders(): Promise<boolean> {
 
     try {
         const response = await fetch(api + getAllFiles);
         if (!response.ok)
-            return;
+            return false;
 
         const result = await response.json();
        
         const resultLength = result["folders"].length;
         if (resultLength == 0)
-            return;
+            return false;
 
         const list = document.getElementById("list-files");
         if (list == null)
-            return;
+            return false;
         
         // Geht durch alle Datein, erstellt Element
         for (var i = 0; i < resultLength; i++) 
@@ -134,11 +134,12 @@ export async function getAllFolders() {
                 goToFolder(currentFileName);
             });
         }
+        return true;
     }
     catch (error) {
         console.error("Error:", error);
+        return false;
     }
-
 }
 
 
@@ -168,6 +169,38 @@ async function deleteFolder(path: string) {
         console.error("Error", error);
     }
 }
+
+
+
+
+function readFoldername() {
+    const inputfield = document.getElementById("newFolder") as HTMLInputElement;
+    const button = document.getElementById("createFolder");
+
+    if (!inputfield || !button)
+        return;
+
+    button.addEventListener("click", () => {
+        const name = inputfield.value.trim();
+
+        if (!name)
+            return;
+
+        createFolder(name);
+    });
+}
+
+async function createFolder(name: string): Promise<void> {
+    const response = await fetch(api + "/newFolder/" + encodeURIComponent(name), {
+        method: "POST"
+    });
+
+    if (!response.ok)
+        return;
+    const data = await response.json();
+    console.log("Antwort:" + data['message']);
+}
+
+readFoldername();
 setupEvents();
 getCurrentPath();
-getAllFolders();

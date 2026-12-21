@@ -13,8 +13,8 @@
     <script src="../dist/website/info.js" defer type="module"></script>
     <script src="../dist/website/folder.js" defer type="module"></script>
     <script src="../dist/website/card.js" defer type="module"></script>
-
-
+    <script src="../dist/website/file.js" defer type="module"></script>
+    <script src="../dist/website/error.js" defer type="module"></script>
 
     <div id="infobox"></div>
 
@@ -25,12 +25,12 @@
     <p id="errorMessage"></p>
 
     <div class="actionButtons">
-        <button id="loadFiles" class="green actionButton">🔁 Laden</button>
+        <button id="loadData" class="green actionButton">🔁 Laden</button>
         <button id="infoButton" class="info actionButton">ℹ️ Info</button>
         <button id="uploadMenuButton" class="red actionButton">☁️ Hochladen</button>
     </div>
     <div>
-        <h3 id="filePathDisplay">Path:</h3>
+        <h3 id="filePathDisplay" style="text-align: center;">Path:</h3>
     </div>
     <div id="list-files">
         <div class="Info-card">
@@ -54,11 +54,17 @@
         </div>
     </div>
 
-    <input type="text" id="newFolder">
-    <button id="createFolder">New Folder</button>
+    <div class="folderControls">
+        <div class="createFolderGroup">
+            <input type="text" id="newFolder" placeholder="Ordner-Name...">
+            <button id="createFolder">➕ 📂</button>
+        </div>
 
-    <button id="goBack">↩️</button>
-    <button id="deleteFolder">🟥 Delete Folder</button>
+        <div class="folderActions">
+            <button id="goBack">↩️ Zurück</button>
+            <button id="deleteFolder">🟥 Ordner Löschen</button>
+        </div>
+    </div>
 </body>
 
 <footer>

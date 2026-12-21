@@ -1,5 +1,5 @@
 import { api, getAllFiles, getCurrentDirectory, goBack, goTo } from "./config.js";
-import { displayAllFiles, removeAllData } from "./index.js";
+import { displayAllFiles, removeAllData } from "./file.js";
 function setupEvents() {
     const buttonBack = document.getElementById("goBack");
     if (!buttonBack)
@@ -68,14 +68,14 @@ export async function getAllFolders() {
     try {
         const response = await fetch(api + getAllFiles);
         if (!response.ok)
-            return;
+            return false;
         const result = await response.json();
         const resultLength = result["folders"].length;
         if (resultLength == 0)
-            return;
+            return false;
         const list = document.getElementById("list-files");
         if (list == null)
-            return;
+            return false;
         // Geht durch alle Datein, erstellt Element
         for (var i = 0; i < resultLength; i++) {
             // Hilfs-Variablen
@@ -103,9 +103,11 @@ export async function getAllFolders() {
                 goToFolder(currentFileName);
             });
         }
+        return true;
     }
     catch (error) {
         console.error("Error:", error);
+        return false;
     }
 }
 async function deleteFolder(path) {
@@ -128,6 +130,27 @@ async function deleteFolder(path) {
         console.error("Error", error);
     }
 }
+function readFoldername() {
+    const inputfield = document.getElementById("newFolder");
+    const button = document.getElementById("createFolder");
+    if (!inputfield || !button)
+        return;
+    button.addEventListener("click", () => {
+        const name = inputfield.value.trim();
+        if (!name)
+            return;
+        createFolder(name);
+    });
+}
+async function createFolder(name) {
+    const response = await fetch(api + "/newFolder/" + encodeURIComponent(name), {
+        method: "POST"
+    });
+    if (!response.ok)
+        return;
+    const data = await response.json();
+    console.log("Antwort:" + data['message']);
+}
+readFoldername();
 setupEvents();
 getCurrentPath();
-getAllFolders();
