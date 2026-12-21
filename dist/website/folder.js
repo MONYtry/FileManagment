@@ -1,54 +1,108 @@
-import { api, getCurrentDirectory, goBack, goTo } from "./config.js";
-function goToFolder() {
-    const button = document.getElementById("confirmDir");
+import { api, getAllFiles, getCurrentDirectory, goBack, goTo } from "./config.js";
+import { displayAllFiles } from "./index.js";
+function setupEvents() {
     const buttonBack = document.getElementById("goBack");
-    const buttonWhereAmI = document.getElementById("whereAmI");
-    const inputField = document.getElementById("navIntoDir");
-    if (!button || !inputField || !buttonBack || !buttonWhereAmI)
+    if (!buttonBack)
         return;
-    buttonWhereAmI.addEventListener("click", async () => {
-        try {
-            const response = await fetch(api + getCurrentDirectory);
-            if (!response.ok)
-                return;
-            const data = await response.json();
-            const pathDisplay = document.getElementById("currentPath");
-            if (pathDisplay) {
-                pathDisplay.textContent = `Aktueller Pfad: ${data['path']}`;
-            }
-        }
-        catch (error) {
-            console.error("Error:", error);
-        }
-    });
     buttonBack.addEventListener("click", async () => {
-        try {
-            const response = await fetch(api + goBack);
-            if (!response.ok)
-                return;
-            console.log("Back we go!");
-        }
-        catch (error) {
-            console.error("Error:", error);
-        }
+        goBackFunc();
     });
-    button.addEventListener("click", async () => {
-        const directory = inputField.value.trim();
-        if (!directory)
-            return;
-        try {
-            const response = await fetch(api + goTo + "hehe");
-            if (!response.ok) {
-                alert("Ordner konnte nicht gefunden werden!");
-                return;
-            }
-            const files = await response.json();
-            console.log("Files:", files);
-        }
-        catch (error) {
-            console.error("Fehler:", error);
-        }
+    const testButton = document.getElementById("test");
+    if (!testButton)
+        return;
+    testButton.addEventListener("click", () => {
+        getAllFolders();
     });
-    console.log("hi");
 }
-goToFolder();
+async function goToFolder(path) {
+    if (path == null)
+        return;
+    console.log("Button geklickt!", path);
+    try {
+        const response = await fetch(api + goTo + path.trim());
+        if (!response.ok) {
+            alert("Ordner konnte nicht gefunden werden!");
+            return;
+        }
+        const files = await response.json();
+        console.log("Files:", files);
+        getCurrentPath();
+        displayAllFiles();
+    }
+    catch (error) {
+        console.error("Fehler:", error);
+    }
+}
+async function getCurrentPath() {
+    try {
+        const response = await fetch(api + getCurrentDirectory);
+        if (!response.ok)
+            return;
+        const data = await response.json();
+        const pathDisplay = document.getElementById("filePathDisplay");
+        if (pathDisplay) {
+            pathDisplay.textContent = `Aktueller Pfad: ${data['path']}`;
+        }
+    }
+    catch (error) {
+        console.error("Error:", error);
+    }
+}
+async function goBackFunc() {
+    try {
+        const response = await fetch(api + goBack);
+        if (!response.ok)
+            return;
+        getCurrentPath();
+        displayAllFiles();
+    }
+    catch (error) {
+        console.error("Error:", error);
+    }
+}
+async function getAllFolders() {
+    try {
+        const response = await fetch(api + getAllFiles);
+        if (!response.ok)
+            return;
+        const result = await response.json();
+        const resultLength = result["folders"].length;
+        if (resultLength == 0)
+            return;
+        const list = document.getElementById("list-files");
+        if (list == null)
+            return;
+        // Geht durch alle Datein, erstellt Element
+        for (var i = 0; i < resultLength; i++) {
+            // Hilfs-Variablen
+            const currentFileName = result["folders"][i]["name"];
+            var card = document.createElement("div");
+            card.className = "card";
+            var lastModifiedDateText = document.createElement("p");
+            lastModifiedDateText.textContent = "Keine Zeitangabe!";
+            var name = document.createElement("p");
+            name.textContent = currentFileName;
+            var icon = document.createElement("img");
+            icon.className = "file-icon";
+            // Setzt das Icon des Datei-Elements
+            icon.src = "/images/directory.png";
+            var sizeText = document.createElement("p");
+            var button = document.createElement("button");
+            button.textContent = "⚙️";
+            card.appendChild(icon);
+            card.appendChild(name);
+            card.appendChild(sizeText);
+            card.appendChild(lastModifiedDateText);
+            card.appendChild(button);
+            list.appendChild(card);
+            button.addEventListener("click", () => {
+                goToFolder(currentFileName);
+            });
+        }
+    }
+    catch (error) {
+        console.error("Error:", error);
+    }
+}
+setupEvents();
+getCurrentPath();

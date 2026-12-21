@@ -65,7 +65,7 @@ export async function displayAllFiles()
             const settingsMenu = createSettingsMenu(currentFileName);
             
             var lastModifiedDateText = document.createElement("p");
-            let date = new Date(result["files"][i]["modified"] * 1000)
+            let date = new Date(result["files"][i]["modified"] * 1000);
             lastModifiedDateText.textContent = date.toLocaleString("de-DE");
 
             var name = document.createElement("p");

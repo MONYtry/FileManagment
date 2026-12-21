@@ -95,7 +95,21 @@ async def getFiles():
                 "modified": stats.st_mtime,
                 "path": filepath
             })
-    return {"files": files}
+
+    folders = []
+    # Geht durch alle Einträge in dem Directory
+    for folderName in os.listdir(CURRENT_DIR):
+        # Erstellt Path
+        folderPath = os.path.join(CURRENT_DIR, folderName)
+        # Falls der erstellte Path ein Ordner ist
+        if os.path.isdir(folderPath):
+            folders.append({
+                "name": folderName,
+                "path": folderPath
+            })
+    return {
+        "files": files,
+        "folders": folders}
 
 @app.delete("/delete/{file}")
 async def deleteFile(file: str):
