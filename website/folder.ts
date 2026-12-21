@@ -1,5 +1,5 @@
 import { api, getAllFiles, getCurrentDirectory, goBack, goTo } from "./config.js";
-import { displayAllFiles } from "./index.js";
+import { displayAllFiles, removeAllData } from "./index.js";
 
 function setupEvents() {
     const buttonBack = document.getElementById("goBack");
@@ -21,26 +21,31 @@ function setupEvents() {
 async function goToFolder(path:string) {
     if (path == null)
         return;
-    console.log("Button geklickt!", path);
 
-        try {
-            const response = await fetch(api + goTo + path.trim());
+    try {
+        const response = await fetch(api + goTo + path.trim());
 
-            if (!response.ok) {
-                alert("Ordner konnte nicht gefunden werden!");
-                return;
-            }
-
-            const files = await response.json();
-            console.log("Files:", files);
-            getCurrentPath();
-            displayAllFiles();
-        } 
-        catch (error) {
-            console.error("Fehler:", error);
+        if (!response.ok) {
+            alert("Ordner konnte nicht gefunden werden!");
+            return;
         }
-}
 
+        const files = await response.json();
+        console.log("Files:", files);
+        
+        
+        console.log("Gelöscht!");
+        const test = document.getElementById("list-files");
+        if (!test) return;
+        removeAllData(test, 1);
+    
+        getCurrentPath();
+        displayAllFiles();
+    } 
+    catch (error) {
+        console.error("Fehler:", error);
+    }
+}
 
 async function getCurrentPath() {
     try {
@@ -73,7 +78,7 @@ async function goBackFunc() {
     }
 }
 
-async function getAllFolders() {
+export async function getAllFolders() {
 
     try {
         const response = await fetch(api + getAllFiles);
@@ -114,7 +119,7 @@ async function getAllFolders() {
             var sizeText = document.createElement("p");
 
             var button = document.createElement("button")
-            button.textContent = "⚙️";
+            button.textContent = "ℹ️";
 
             card.appendChild(icon);
             card.appendChild(name);
@@ -137,3 +142,4 @@ async function getAllFolders() {
 
 setupEvents();
 getCurrentPath();
+getAllFolders();

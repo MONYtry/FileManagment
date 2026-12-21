@@ -16,14 +16,10 @@ document.getElementById("aboutMony")?.addEventListener("click", (event) => {
 });
 
 
-export function sendError(message: string)
-{
+export function sendError(message: string) {
     if (message == null)
         return false;
 
     console.error(message);
     return true;
 }
-
-
-

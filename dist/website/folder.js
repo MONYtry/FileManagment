@@ -1,5 +1,5 @@
 import { api, getAllFiles, getCurrentDirectory, goBack, goTo } from "./config.js";
-import { displayAllFiles } from "./index.js";
+import { displayAllFiles, removeAllData } from "./index.js";
 function setupEvents() {
     const buttonBack = document.getElementById("goBack");
     if (!buttonBack)
@@ -17,7 +17,6 @@ function setupEvents() {
 async function goToFolder(path) {
     if (path == null)
         return;
-    console.log("Button geklickt!", path);
     try {
         const response = await fetch(api + goTo + path.trim());
         if (!response.ok) {
@@ -26,6 +25,11 @@ async function goToFolder(path) {
         }
         const files = await response.json();
         console.log("Files:", files);
+        console.log("Gelöscht!");
+        const test = document.getElementById("list-files");
+        if (!test)
+            return;
+        removeAllData(test, 1);
         getCurrentPath();
         displayAllFiles();
     }
@@ -60,7 +64,7 @@ async function goBackFunc() {
         console.error("Error:", error);
     }
 }
-async function getAllFolders() {
+export async function getAllFolders() {
     try {
         const response = await fetch(api + getAllFiles);
         if (!response.ok)
@@ -88,7 +92,7 @@ async function getAllFolders() {
             icon.src = "/images/directory.png";
             var sizeText = document.createElement("p");
             var button = document.createElement("button");
-            button.textContent = "⚙️";
+            button.textContent = "ℹ️";
             card.appendChild(icon);
             card.appendChild(name);
             card.appendChild(sizeText);
@@ -106,3 +110,4 @@ async function getAllFolders() {
 }
 setupEvents();
 getCurrentPath();
+getAllFolders();
