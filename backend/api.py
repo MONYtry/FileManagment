@@ -4,7 +4,7 @@ from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
 import os
-from backend.login import add_credentials_to_database
+from backend.database import registerUser, loginUsr
 
 # Erstellung der APP
 app = FastAPI()
@@ -247,9 +247,19 @@ def checkIfAllowed(targetFolder: Path):
         print("Keine Berechtigung")
         return False
 
+@app.post("/registerU={username}P={password}")
+async def register(username: str, password: str):
+    if username == "" or password == "":
+        return {"message": "Forbidden method"}
+    result = registerUser(username,password)
+    if result == False:
+        return {"message": "user already exists!"}
+    
 @app.post("/loginU={username}P={password}")
-async def inisiatelogin(username: str, password: str):
+async def login(username: str, password: str):
     if password == "" or password == "":
         return {"message": "Forbidden method"}
     
-    add_credentials_to_database(username, password)
+    result = loginUsr(username, password)
+    if result is False:
+        return {"message": "Invalid Credentials"}

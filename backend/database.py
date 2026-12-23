@@ -22,12 +22,11 @@ def searchForUser(username: str):
                 LIMIT 1
             """, (username,)).fetchall()
     return result
-    
 
-def add_credentials_to_database(username: str, password: str):
+def registerUser(username: str, password: str):
     if searchForUser(username):
         print("Existiert bereits!")
-        return
+        return False
     
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("""
@@ -35,8 +34,30 @@ def add_credentials_to_database(username: str, password: str):
         VALUES(?, ?)
         """, (str(username), (str(password))))
     print("Wurde erfolgreich in die Datenbank eingesetzt!")
-
-load_database()
-
+    return True
 
 
+def loginUsr(username: str, password: str):
+    if not searchForUser(username):
+        print("Account existiert nicht")
+        return
+
+    with sqlite3.connect(DB_PATH) as conn:
+        result = conn.execute("""
+            SELECT username, password
+            FROM credentials
+            WHERE username = ?
+        """, (username,))
+
+        user = result.fetchone()
+
+        if user is None:
+            print("Account nicht gefunden")
+            return
+
+        db_username, db_password = user
+
+        if password == db_password:
+            print("Login erfolgreich!")
+        else:
+            print("Falsches Passwort!")

@@ -11,7 +11,7 @@ async function login()
         return;
 
     try{
-        const response = await fetch(api + "/loginU=" + username.value + "P=" + password.value,{
+        const response = await fetch(api + "/registerU=" + username.value + "P=" + password.value,{
             method: "POST"
         });
 
